@@ -1,0 +1,51 @@
+# Python generic
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.env
+.venv
+venv/
+ENV/
+env/
+*.sqlite3
+
+# Django specific
+db.sqlite3
+*.log
+*.pot
+*.pyc
+local_settings.py
+media/
+staticfiles/
+static/
+*.mo
+
+# pytest, coverage, test reports
+.pytest_cache/
+.cache/
+.coverage
+coverage.xml
+htmlcov/
+*.cover
+*.test
+nosetests.xml
+junit.xml
+.tox/
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Bandit security reports
+bandit.json
+
+# OS files
+.DS_Store
+Thumbs.db

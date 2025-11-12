@@ -1,0 +1,11 @@
+{% extends "base.html" %} {% block content %}
+<h2>Admin Dashboard</h2>
+<a href="{% url 'dashboard_export' %}">Export participation CSV</a>
+<ul>
+  {% for s in shifts %}
+  <li>{{ s.title }} — Vols approved: {{ s.volunteers_count }}</li>
+  {% empty %}
+  <li>No shifts</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %} {% block content %}
+<h2>{{ shift.title }}</h2>
+<p>{{ shift.description }}</p>
+<p>{{ shift.start_time }} → {{ shift.end_time }}</p>
+{% if user.is_authenticated %} {% if user_vol %}
+<p>Your application: {{ user_vol.status }}</p>
+{% else %}
+<a href="{% url 'volunteer_apply' shift.pk %}">Apply</a>
+{% endif %}
+<h3>Volunteers</h3>
+<ul>
+  {% for v in volunteers %}
+  <li>
+    {{ v.user.username }} — {{ v.status }} {% if user.is_manager or user ==
+    shift.created_by %} {% if v.status == 'pending' %}
+    <a href="{% url 'volunteer_approve' shift.pk v.pk %}">Approve</a>
+    {% endif %} {% endif %}
+  </li>
+  {% empty %}
+  <li>No volunteers</li>
+  {% endfor %}
+</ul>
+{% endif %} {% endblock %}

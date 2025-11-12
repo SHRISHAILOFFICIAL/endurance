@@ -1,0 +1,16 @@
+{% extends "base.html" %} {% block content %}
+<h2>Shifts</h2>
+{% if user.is_authenticated and user.is_manager %}
+<a href="{% url 'shift_create' %}">Create shift</a>
+{% endif %}
+<ul>
+  {% for s in shifts %}
+  <li>
+    <a href="{% url 'shift_detail' s.pk %}">{{ s.title }}</a> — {{ s.start_time
+    }}
+  </li>
+  {% empty %}
+  <li>No shifts yet</li>
+  {% endfor %}
+</ul>
+{% endblock %}
